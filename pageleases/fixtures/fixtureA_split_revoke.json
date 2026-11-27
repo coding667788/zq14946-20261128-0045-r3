@@ -1,0 +1,20 @@
+{
+  "name": "fixtureA_split_revoke",
+  "initial_generation": 0,
+  "events": [
+    {"id": "e1_grant", "kind": "grant", "seq": 1, "lo": 100, "hi": 110, "slot": "slotA", "lease": "L1"},
+    {"id": "e2_split", "kind": "split", "seq": 2, "parent": "L1", "lease": "L1a", "lo": 100, "hi": 105},
+    {"id": "e3_open1", "kind": "readopen", "seq": 3, "readback": "RB1", "lo": 100, "hi": 105},
+    {"id": "e4_open2", "kind": "readopen", "seq": 4, "readback": "RB2", "lo": 105, "hi": 110},
+    {"id": "e5_retain1", "kind": "retain", "seq": 5, "readback": "RB1"},
+    {"id": "e6_release1", "kind": "release", "seq": 6, "readback": "RB1", "optional": true},
+    {"id": "e7_revoke_a", "kind": "revoke", "seq": 7, "lease": "L1a"},
+    {"id": "e8_revoke_b", "kind": "revoke", "seq": 8, "lease": "L1::sibling::e2_split"},
+    {"id": "e9_close1", "kind": "readclose", "seq": 9, "readback": "RB1"},
+    {"id": "e10_close2", "kind": "readclose", "seq": 10, "readback": "RB2"}
+  ],
+  "checkpoints": [
+    {"name": "cp_mid", "durable": ["e1_grant", "e2_split", "e3_open1", "e4_open2", "e5_retain1"]},
+    {"name": "cp_end", "durable": ["e1_grant", "e2_split", "e3_open1", "e4_open2", "e5_retain1", "e6_release1", "e7_revoke_a", "e8_revoke_b", "e9_close1", "e10_close2"]}
+  ]
+}

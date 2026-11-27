@@ -1,0 +1,14 @@
+{
+  "name": "fixtureD_no_legal_history",
+  "initial_generation": 0,
+  "events": [
+    {"id": "d1_grant", "kind": "grant", "seq": 1, "lo": 800, "hi": 805, "slot": "slotD", "lease": "LD1"},
+    {"id": "d2_revoke", "kind": "revoke", "seq": 2, "lease": "LD1"},
+    {"id": "d3_open_denied", "kind": "readopen", "seq": 3, "readback": "RB1", "lo": 800, "hi": 803},
+    {"id": "d4_retain_on_denied", "kind": "retain", "seq": 4, "readback": "RB1"},
+    {"id": "d5_close", "kind": "readclose", "seq": 5, "readback": "RB1"}
+  ],
+  "checkpoints": [
+    {"name": "cp_end", "durable": ["d1_grant", "d2_revoke", "d3_open_denied", "d4_retain_on_denied", "d5_close"]}
+  ]
+}

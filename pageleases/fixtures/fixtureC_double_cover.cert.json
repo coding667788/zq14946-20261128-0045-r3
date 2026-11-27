@@ -1,0 +1,146 @@
+{
+  "tool": "pageleases",
+  "schema_version": 1,
+  "case": "fixtureC_double_cover",
+  "full_history": {
+    "legal": true,
+    "applied": [
+      "c1_grant_x",
+      "c2_grant_y",
+      "c3_open_both",
+      "c4_retain_both",
+      "c5_revoke_x",
+      "c6_open_y_only",
+      "c7_retain_y",
+      "c8_close_both",
+      "c9_close_y"
+    ],
+    "coverage": [
+      {
+        "lease": "LX",
+        "slot": "slotX",
+        "lo": 700,
+        "hi": 710,
+        "parent": null,
+        "alive": false,
+        "children": []
+      },
+      {
+        "lease": "LY",
+        "slot": "slotY",
+        "lo": 705,
+        "hi": 720,
+        "parent": null,
+        "alive": true,
+        "children": []
+      }
+    ],
+    "generations": {
+      "700": 0,
+      "701": 0,
+      "702": 0,
+      "703": 0,
+      "704": 0,
+      "705": 0,
+      "706": 0,
+      "707": 0,
+      "708": 0,
+      "709": 0,
+      "710": 0,
+      "711": 0,
+      "712": 0,
+      "713": 0,
+      "714": 0,
+      "715": 0,
+      "716": 0,
+      "717": 0,
+      "718": 0,
+      "719": 0
+    },
+    "readbacks": [
+      {
+        "readback": "RB1",
+        "lo": 705,
+        "hi": 710,
+        "status": "accepted",
+        "granted_by": "LX",
+        "retained": true,
+        "open_event": "c3_open_both",
+        "close_event": "c8_close_both"
+      },
+      {
+        "readback": "RB2",
+        "lo": 705,
+        "hi": 710,
+        "status": "accepted",
+        "granted_by": "LY",
+        "retained": true,
+        "open_event": "c6_open_y_only",
+        "close_event": "c9_close_y"
+      }
+    ]
+  },
+  "checkpoints": [
+    {
+      "checkpoint": "cp_after_revoke",
+      "legal_worlds": 1,
+      "readbacks": [
+        {
+          "readback": "RB1",
+          "verdict": "MUST_ACCEPT",
+          "visible": true,
+          "shortest_causal_prefix": [
+            "c1_grant_x",
+            "c2_grant_y",
+            "c3_open_both",
+            "c4_retain_both",
+            "c5_revoke_x"
+          ]
+        },
+        {
+          "readback": "RB2",
+          "verdict": "NOT_VISIBLE",
+          "visible": false,
+          "shortest_causal_prefix": []
+        }
+      ]
+    },
+    {
+      "checkpoint": "cp_end",
+      "legal_worlds": 1,
+      "readbacks": [
+        {
+          "readback": "RB1",
+          "verdict": "MUST_ACCEPT",
+          "visible": true,
+          "shortest_causal_prefix": [
+            "c1_grant_x",
+            "c2_grant_y",
+            "c3_open_both",
+            "c4_retain_both",
+            "c5_revoke_x",
+            "c6_open_y_only",
+            "c7_retain_y",
+            "c8_close_both"
+          ]
+        },
+        {
+          "readback": "RB2",
+          "verdict": "MUST_ACCEPT",
+          "visible": true,
+          "shortest_causal_prefix": [
+            "c1_grant_x",
+            "c2_grant_y",
+            "c3_open_both",
+            "c4_retain_both",
+            "c5_revoke_x",
+            "c6_open_y_only",
+            "c7_retain_y",
+            "c8_close_both",
+            "c9_close_y"
+          ]
+        }
+      ]
+    }
+  ]
+}

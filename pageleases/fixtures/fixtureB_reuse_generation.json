@@ -1,0 +1,18 @@
+{
+  "name": "fixtureB_reuse_generation",
+  "initial_generation": 0,
+  "events": [
+    {"id": "b1_grant", "kind": "grant", "seq": 1, "lo": 500, "hi": 502, "slot": "slotB", "lease": "LB1"},
+    {"id": "b2_open_old", "kind": "readopen", "seq": 2, "readback": "RB1", "lo": 500, "hi": 501},
+    {"id": "b3_retain_old", "kind": "retain", "seq": 3, "readback": "RB1"},
+    {"id": "b4_reuse", "kind": "reuse", "seq": 4, "page": 500},
+    {"id": "b5_open_new", "kind": "readopen", "seq": 5, "readback": "RB2", "lo": 500, "hi": 501},
+    {"id": "b6_retain_new", "kind": "retain", "seq": 6, "readback": "RB2"},
+    {"id": "b7_close_old", "kind": "readclose", "seq": 7, "readback": "RB1"},
+    {"id": "b8_close_new", "kind": "readclose", "seq": 8, "readback": "RB2"}
+  ],
+  "checkpoints": [
+    {"name": "cp_before_reuse", "durable": ["b1_grant", "b2_open_old", "b3_retain_old"]},
+    {"name": "cp_end", "durable": ["b1_grant", "b2_open_old", "b3_retain_old", "b4_reuse", "b5_open_new", "b6_retain_new", "b7_close_old", "b8_close_new"]}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "fixtureC_double_cover",
+  "initial_generation": 0,
+  "events": [
+    {"id": "c1_grant_x", "kind": "grant", "seq": 1, "lo": 700, "hi": 710, "slot": "slotX", "lease": "LX"},
+    {"id": "c2_grant_y", "kind": "grant", "seq": 2, "lo": 705, "hi": 720, "slot": "slotY", "lease": "LY"},
+    {"id": "c3_open_both", "kind": "readopen", "seq": 3, "readback": "RB1", "lo": 705, "hi": 710},
+    {"id": "c4_retain_both", "kind": "retain", "seq": 4, "readback": "RB1"},
+    {"id": "c5_revoke_x", "kind": "revoke", "seq": 5, "lease": "LX"},
+    {"id": "c6_open_y_only", "kind": "readopen", "seq": 6, "readback": "RB2", "lo": 705, "hi": 710},
+    {"id": "c7_retain_y", "kind": "retain", "seq": 7, "readback": "RB2"},
+    {"id": "c8_close_both", "kind": "readclose", "seq": 8, "readback": "RB1"},
+    {"id": "c9_close_y", "kind": "readclose", "seq": 9, "readback": "RB2"}
+  ],
+  "checkpoints": [
+    {"name": "cp_after_revoke", "durable": ["c1_grant_x", "c2_grant_y", "c3_open_both", "c4_retain_both", "c5_revoke_x"]},
+    {"name": "cp_end", "durable": ["c1_grant_x", "c2_grant_y", "c3_open_both", "c4_retain_both", "c5_revoke_x", "c6_open_y_only", "c7_retain_y", "c8_close_both", "c9_close_y"]}
+  ],
+  "failpoints": [
+    {"name": "fp_full", "survive": ["c1_grant_x", "c2_grant_y", "c3_open_both", "c4_retain_both", "c5_revoke_x", "c6_open_y_only", "c7_retain_y", "c8_close_both", "c9_close_y"]}
+  ],
+  "fence_points": [
+    {"id": "F1", "cost": 3, "force": "c7_retain_y"},
+    {"id": "F2", "cost": 5, "force": "c8_close_both"},
+    {"id": "F3", "cost": 2, "force": "c9_close_y"}
+  ],
+  "fence_targets": ["RB1", "RB2"]
+}

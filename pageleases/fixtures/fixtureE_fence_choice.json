@@ -1,0 +1,28 @@
+{
+  "name": "fixtureE_fence_choice",
+  "initial_generation": 0,
+  "events": [
+    {"id": "p1_grant", "kind": "grant", "seq": 1, "lo": 300, "hi": 304, "slot": "slotE", "lease": "LE1"},
+    {"id": "p2_open1", "kind": "readopen", "seq": 2, "readback": "RB1", "lo": 300, "hi": 302},
+    {"id": "p3_retain1", "kind": "retain", "seq": 3, "readback": "RB1"},
+    {"id": "p4_open2", "kind": "readopen", "seq": 4, "readback": "RB2", "lo": 302, "hi": 304},
+    {"id": "p5_retain2", "kind": "retain", "seq": 5, "readback": "RB2"},
+    {"id": "p6_close1", "kind": "readclose", "seq": 6, "readback": "RB1", "optional": true},
+    {"id": "p7_close2", "kind": "readclose", "seq": 7, "readback": "RB2", "optional": true},
+    {"id": "p8_revoke", "kind": "revoke", "seq": 8, "lease": "LE1"},
+    {"id": "p9_grant_late", "kind": "grant", "seq": 9, "lo": 900, "hi": 901, "slot": "slotE2", "lease": "LE2"}
+  ],
+  "checkpoints": [
+    {"name": "cp_end", "durable": ["p1_grant", "p2_open1", "p3_retain1", "p4_open2", "p5_retain2", "p6_close1", "p7_close2", "p8_revoke", "p9_grant_late"]}
+  ],
+  "failpoints": [
+    {"name": "fp_after_open", "survive": ["p1_grant", "p2_open1", "p3_retain1", "p4_open2", "p5_retain2"]},
+    {"name": "fp_after_revoke", "survive": ["p1_grant", "p2_open1", "p3_retain1", "p4_open2", "p5_retain2", "p8_revoke"]}
+  ],
+  "fence_points": [
+    {"id": "F1", "cost": 4, "force": "p6_close1"},
+    {"id": "F2", "cost": 3, "force": "p7_close2"},
+    {"id": "F3", "cost": 9, "force": "p8_revoke"}
+  ],
+  "fence_targets": ["RB1", "RB2"]
+}

@@ -1,0 +1,157 @@
+{
+  "tool": "pageleases",
+  "schema_version": 1,
+  "case": "fixtureA_split_revoke",
+  "full_history": {
+    "legal": true,
+    "applied": [
+      "e1_grant",
+      "e2_split",
+      "e3_open1",
+      "e4_open2",
+      "e5_retain1",
+      "e6_release1",
+      "e7_revoke_a",
+      "e8_revoke_b",
+      "e9_close1",
+      "e10_close2"
+    ],
+    "coverage": [
+      {
+        "lease": "L1",
+        "slot": "slotA",
+        "lo": 100,
+        "hi": 110,
+        "parent": null,
+        "alive": false,
+        "children": [
+          "L1a",
+          "L1::sibling::e2_split"
+        ]
+      },
+      {
+        "lease": "L1a",
+        "slot": "slotA",
+        "lo": 100,
+        "hi": 105,
+        "parent": "L1",
+        "alive": false,
+        "children": []
+      },
+      {
+        "lease": "L1::sibling::e2_split",
+        "slot": "slotA",
+        "lo": 105,
+        "hi": 110,
+        "parent": "L1",
+        "alive": false,
+        "children": []
+      }
+    ],
+    "generations": {
+      "100": 0,
+      "101": 0,
+      "102": 0,
+      "103": 0,
+      "104": 0,
+      "105": 0,
+      "106": 0,
+      "107": 0,
+      "108": 0,
+      "109": 0
+    },
+    "readbacks": [
+      {
+        "readback": "RB1",
+        "lo": 100,
+        "hi": 105,
+        "status": "rejected",
+        "granted_by": "L1a",
+        "retained": false,
+        "open_event": "e3_open1",
+        "close_event": "e9_close1"
+      },
+      {
+        "readback": "RB2",
+        "lo": 105,
+        "hi": 110,
+        "status": "rejected",
+        "granted_by": "L1::sibling::e2_split",
+        "retained": false,
+        "open_event": "e4_open2",
+        "close_event": "e10_close2"
+      }
+    ]
+  },
+  "checkpoints": [
+    {
+      "checkpoint": "cp_mid",
+      "legal_worlds": 2,
+      "readbacks": [
+        {
+          "readback": "RB1",
+          "verdict": "AMBIGUOUS",
+          "visible": true,
+          "shortest_causal_prefix": [
+            "e1_grant",
+            "e2_split",
+            "e3_open1",
+            "e4_open2",
+            "e5_retain1"
+          ]
+        },
+        {
+          "readback": "RB2",
+          "verdict": "MUST_REJECT",
+          "visible": true,
+          "shortest_causal_prefix": [
+            "e1_grant",
+            "e2_split",
+            "e3_open1",
+            "e4_open2",
+            "e5_retain1"
+          ]
+        }
+      ]
+    },
+    {
+      "checkpoint": "cp_end",
+      "legal_worlds": 1,
+      "readbacks": [
+        {
+          "readback": "RB1",
+          "verdict": "MUST_REJECT",
+          "visible": true,
+          "shortest_causal_prefix": [
+            "e1_grant",
+            "e2_split",
+            "e3_open1",
+            "e4_open2",
+            "e5_retain1",
+            "e6_release1",
+            "e7_revoke_a",
+            "e8_revoke_b",
+            "e9_close1"
+          ]
+        },
+        {
+          "readback": "RB2",
+          "verdict": "MUST_REJECT",
+          "visible": true,
+          "shortest_causal_prefix": [
+            "e1_grant",
+            "e2_split",
+            "e3_open1",
+            "e4_open2",
+            "e5_retain1",
+            "e6_release1",
+            "e7_revoke_a",
+            "e8_revoke_b",
+            "e9_close1",
+            "e10_close2"
+          ]
+        }
+      ]
+    }
+  ]
+}
